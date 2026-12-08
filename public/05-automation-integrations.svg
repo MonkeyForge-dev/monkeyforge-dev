@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>Automatización e integraciones</title>
+  <g stroke="#c4d6d2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="19" width="28" height="25" rx="5"/><rect x="84" y="84" width="28" height="25" rx="5"/><path d="M44 31h40a14 14 0 0 1 14 14v18m-8-8 8 8 8-8M84 97H44a14 14 0 0 1-14-14V65m-8 8 8-8 8 8"/><path d="m68 42-19 25h14l-4 19 22-28H66Z" stroke="#50d5bc"/>
+  </g>
+</svg>

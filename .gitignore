@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test and tool caches
+coverage/
+test-results/
+playwright-report/
+.vitest/
+*.tsbuildinfo
+
+# Internal implementation brief
+/MonkeyForge_Website_Prompt.md
+
+# Logs and local caches
+*.log
+.cache/
+.vite/
+.vite-temp/
+.eslintcache
+blob-report/
+playwright/.cache/
+
+# Temporary files and local backups
+*.tmp
+*.temp
+*.bak
+*.orig
+*.local
+
+# Local credentials and private keys
+.aws/
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Locally generated release archive
+/monkeyforge-site.zip
