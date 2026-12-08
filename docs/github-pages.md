@@ -1,59 +1,55 @@
-# Publicar monkeyforge.dev en GitHub Pages
+# Publicar en GitHub Pages
 
-El proyecto está preparado para el dominio personalizado https://monkeyforge.dev, con rutas desde la raíz. Las rutas absolutas requieren configurar ese dominio o utilizar un repositorio de usuario/organización (USUARIO.github.io). La URL temporal USUARIO.github.io/NOMBRE-REPO/ no es el destino configurado.
+URL del sitio: https://monkeyforge-dev.github.io/monkeyforge-dev/
 
-## Subir el código
+Español: /monkeyforge-dev/. Inglés: /monkeyforge-dev/en/.
+La base /monkeyforge-dev/ está definida en src/content/paths.ts y se comparte entre Vite, recursos y navegación.
 
-Crea un repositorio vacío en GitHub sin README ni .gitignore iniciales. Para el plan GitHub Free utiliza un repositorio público. Después ejecuta desde este proyecto, reemplazando USUARIO y REPOSITORIO:
+## Actualizar el sitio
+
+Desde la carpeta del proyecto:
 
 ```powershell
 git add .
-git commit -m "Prepare monkeyforge.dev for GitHub Pages"
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
+git commit -m "Fix GitHub Pages base path"
+git push origin main
 ```
 
-No subas node_modules, dist, archivos .env, credenciales, resultados de pruebas ni el prompt interno del proyecto: están excluidos en .gitignore. El lockfile, código, recursos públicos, documentación y workflows sí deben incluirse.
+El workflow Build and deploy GitHub Pages comprueba tipos, pruebas unitarias, build y pruebas en Chromium. Publica dist solo cuando todo pasa en main. No se requieren tokens personales ni secretos.
 
-## Activar Pages
+## Configurar el repositorio
 
-1. Abre Settings → Pages del repositorio.
-2. Selecciona GitHub Actions en Build and deployment → Source.
-3. Configura monkeyforge.dev en Custom domain y guarda.
-4. En Actions, abre Build and deploy GitHub Pages y ejecuta Run workflow sobre main si el primer intento falló antes de activar Pages.
+1. Abre https://github.com/MonkeyForge-dev/monkeyforge-dev/settings/pages.
+2. En Build and deployment → Source selecciona GitHub Actions.
+3. Deja Custom domain vacío. No configures monkeyforge.dev: no es el dominio de este proyecto.
+4. En Actions espera el resultado correcto de Build and deploy GitHub Pages. Puedes ejecutar Run workflow sobre main para reintentar.
+5. Abre https://monkeyforge-dev.github.io/monkeyforge-dev/ y recarga sin caché.
 
-Cada pull request comprueba tipos, pruebas unitarias, build y pruebas de Chromium. Los pushes a main o la ejecución manual en main publican solo después de pasar estas comprobaciones. No se requieren tokens personales en el repositorio.
+No se necesita configurar DNS ni comprar un dominio. Si ves una pantalla vacía, verifica que el workflow que terminó corresponde al último commit y revisa si hay errores de assets en la consola.
 
-## DNS y HTTPS
-
-Configura primero el dominio en GitHub Pages. Después configura cuatro registros A para @ en el proveedor DNS:
-
-| Tipo | Nombre | Destino |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-
-Si deseas www, agrega un CNAME de www a USUARIO.github.io (sin el nombre del repositorio). Conserva los registros MX/TXT que utilices para correo o verificaciones. Evita registros A conflictivos para el mismo dominio.
-
-En Settings → Pages activa Enforce HTTPS cuando GitHub termine la verificación y la emisión del certificado. El archivo public/CNAME documenta el dominio, pero con GitHub Actions no sustituye la configuración de Custom domain en Settings.
-
-En PowerShell puedes consultar los registros con:
+## Verificación local
 
 ```powershell
-Resolve-DnsName monkeyforge.dev -Type A
+npm ci
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run preview
 ```
+
+Abre http://localhost:4173/monkeyforge-dev/ para el preview y http://localhost:5173/monkeyforge-dev/ en desarrollo.
 
 ## Releases
 
-En Actions → Release → Run workflow selecciona main e introduce un tag nuevo, por ejemplo v0.1.0. La acción verifica el proyecto y crea un release con notas automáticas y monkeyforge-site.zip. El tag identifica el commit seleccionado; no modifica automáticamente package.json. El despliegue de Pages se controla por main.
+En Actions → Release → Run workflow selecciona main e introduce un tag nuevo como v0.1.0. La acción verifica el proyecto y crea un release con notas automáticas y monkeyforge-site.zip. El tag identifica el commit seleccionado y no modifica package.json. El despliegue de Pages se controla por main.
 
-## Verificación posterior
+## Comprobación posterior
 
-- Abrir https://monkeyforge.dev/ y https://monkeyforge.dev/en/ directamente y refrescar.
-- Confirmar logo, favicon, SVG y selector de idioma.
-- Abrir el borrador de correo y revisar destinatario y contenido sin necesidad de enviarlo.
-- Confirmar HTTPS y ejecutar Lighthouse sobre el dominio publicado.
+- Abrir las versiones ES y EN directamente y refrescar ambas.
+- Confirmar imágenes, favicon, SVG y selector de idioma.
+- Confirmar que correo y LinkedIn abren sus destinos.
+- Revisar que los enlaces internos permanezcan bajo /monkeyforge-dev/.
 
-Referencias: [workflows de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) y [dominio personalizado](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+El prompt, credenciales, dependencias y archivos generados están excluidos de Git; el lockfile, código, imágenes y workflows sí deben subirse.

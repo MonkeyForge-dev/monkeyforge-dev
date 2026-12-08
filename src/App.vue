@@ -5,6 +5,7 @@ import { buildMailto } from './content/contact';
 import ContactLinks from './components/ContactLinks.vue';
 import TypingTitle from './components/TypingTitle.vue';
 import { about } from './content/about';
+import { sitePath } from './content/paths';
 
 const locale = ref<Locale>(localeFromPath(window.location.pathname));
 const menuOpen = ref(false);
@@ -17,7 +18,7 @@ const serviceIcons = [
   '/04-website-care.svg',
   '/05-automation-integrations.svg',
   '/06-engineering-support.svg',
-];
+].map(sitePath);
 let observer: IntersectionObserver | undefined;
 function syncDocument() {
   document.documentElement.lang = locale.value;
@@ -66,7 +67,7 @@ onUnmounted(() => {
 
 function switchLocale(next: Locale) {
   locale.value = next;
-  window.history.pushState({}, '', (next === 'en' ? '/en/' : '/') + window.location.hash);
+  window.history.pushState({}, '', sitePath(next === 'en' ? 'en/' : '') + window.location.hash);
   syncDocument();
   menuOpen.value = false;
 }
@@ -85,8 +86,8 @@ function submit(event: Event) {
 <template>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" :href="locale === 'en' ? '/en/' : '/'" aria-label="monkeyforge.dev">
-        <img src="/monkeyforge_transparent_logo.png" alt="" width="1254" height="1254" />
+      <a class="brand" :href="sitePath(locale === 'en' ? 'en/' : '')" aria-label="monkeyforge.dev">
+        <img :src="sitePath('monkeyforge_transparent_logo.png')" alt="" width="1254" height="1254" />
         <span class="brand-name">monkey<span>forge.dev</span></span>
       </a>
       <button class="menu-toggle" :aria-expanded="menuOpen" aria-controls="main-nav" @click="menuOpen = !menuOpen">
@@ -129,7 +130,7 @@ function submit(event: Event) {
             <a class="text-link" href="#services">{{ t.secondary }}</a>
           </div>
         </div>
-        <div class="hero-mark"><img class="hero-logo" src="/MonkeyForgeImage2.png" alt="MonkeyForge" width="1672" height="941" fetchpriority="high" /></div>
+        <div class="hero-mark"><img class="hero-logo" :src="sitePath('MonkeyForgeImage2.png')" alt="MonkeyForge" width="1672" height="941" fetchpriority="high" /></div>
       </section>
       <section id="services" class="section services">
         <div class="section-heading"><h2>{{ t.servicesTitle }}</h2><p>{{ t.servicesText }}</p></div>
@@ -188,11 +189,11 @@ function submit(event: Event) {
       </section>
     </main>
     <footer class="footer">
-      <div><a class="footer-brand" :href="locale === 'en' ? '/en/' : '/'">monkey<span>forge.dev</span></a></div>
+      <div><a class="footer-brand" :href="sitePath(locale === 'en' ? 'en/' : '')">monkey<span>forge.dev</span></a></div>
       <div class="footer-right">
         <div class="footer-links">
           <ContactLinks :locale="locale" />
-          <a :href="locale === 'en' ? '/' : '/en/'">{{ locale === 'en' ? 'Leer en español' : 'Read in English' }}</a>
+          <a :href="sitePath(locale === 'en' ? '' : 'en/')">{{ locale === 'en' ? 'Leer en español' : 'Read in English' }}</a>
         </div>
         <p>{{ t.privacy }}</p><small>© {{ new Date().getFullYear() }} monkeyforge.dev · Guatemala</small>
       </div>

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('English direct navigation, refresh and browser history stay synchronized', async ({ page }) => {
-  const response = await page.goto('/en/');
+  const response = await page.goto('./en/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveTitle(/Practical software/);
@@ -17,7 +17,7 @@ test('contact links and section anchors resolve without runtime or asset errors'
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('.footer-links a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:monkeyforge.dev@gmail.com');
   await expect(page.locator('.footer-links a[href*="linkedin.com"]')).toHaveAttribute('href', 'https://www.linkedin.com/company/monkeyforge/');
@@ -35,7 +35,7 @@ test('contact links and section anchors resolve without runtime or asset errors'
 for (const width of [320, 375, 768, 1024, 1440]) {
   test('layout, footer alignment and navigation at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('./');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (width <= 850) {
       await page.getByRole('button', { name: 'Menú', exact: true }).click();
@@ -56,7 +56,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 }
 
 test('scroll reveals sections and typing can pause; reduced motion stays readable', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.locator('#services').scrollIntoViewIfNeeded();
   await expect(page.locator('#services')).toHaveClass(/is-visible/);
   await page.locator('h1').scrollIntoViewIfNeeded();
@@ -70,7 +70,7 @@ test('scroll reveals sections and typing can pause; reduced motion stays readabl
 });
 
 test('contact requires a name, business and problem and validates website URLs', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const form = page.locator('.contact-form');
   expect(await form.evaluate((element: HTMLFormElement) => element.checkValidity())).toBe(false);
   await form.locator('[name="name"]').fill('Ana');
@@ -84,7 +84,7 @@ test('contact requires a name, business and problem and validates website URLs',
 
 test('typing cursor blinks during the reading pause without extending above its line', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto('/en/');
+  await page.goto('./en/');
   await expect(page.locator('.typing-hidden')).toHaveCount(0, { timeout: 10000 });
   const cursor = page.locator('.typing-cursor');
   await expect(cursor).toHaveCount(1);
@@ -119,7 +119,7 @@ for (const width of [375, 1440]) {
   test('navbar stays above scrolling content and leaves anchors visible at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('./');
     if (width <= 850) await page.getByRole('button', { name: 'Menú', exact: true }).click();
     await page.locator('#main-nav a[href="#about"]').click();
     await expect(page).toHaveURL(/#about$/);

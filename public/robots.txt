@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monkeyforge.dev/sitemap.xml
+Sitemap: https://monkeyforge-dev.github.io/monkeyforge-dev/sitemap.xml
