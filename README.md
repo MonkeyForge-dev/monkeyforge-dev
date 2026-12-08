@@ -31,6 +31,12 @@ Instrucciones de publicación y releases en [docs/github-pages.md](docs/github-p
 
 Ejecuta manualmente la acción **Release** desde GitHub Actions y proporciona un tag semántico como `v0.1.0`. La acción repite las verificaciones y crea el GitHub Release con notas automáticas.
 
+## Tecnología y experiencia
+
+La sección situada entre Servicios y Enfoque usa `src/components/TechnologySection.vue`. Los grupos, tecnologías confirmadas y textos ES/EN están en `src/content/technology.ts`; los SVG locales y su procedencia están en `public/technology/`.
+
+Las ocho categorías incluyen frontend, backend, bases de datos, infraestructura, calidad, sistemas de negocio, datos y automatización, y lenguajes y sistemas. Las tecnologías se muestran en una sola lista por categoría; los niveles se conservan únicamente como metadatos internos. Agrega tecnologías solo después de confirmar que el estudio puede darles soporte; WordPress, WooCommerce, Shopify y Recurrente quedan fuera hasta consolidarlas. Los iconos se presentan en monocromo mediante máscaras CSS que heredan el color del texto. Las categorías aparecen al hacer scroll y las herramientas tienen un hover sutil; se respeta la preferencia de movimiento reducido. No se carga ninguna librería ni servicio externo de iconos.
+
 ## Contacto
 
 El correo configurado es `monkeyforge.dev@gmail.com`. Los datos de contacto y LinkedIn están en `src/content/site.ts`. El formulario genera un borrador `mailto:` local sin guardar ni enviar información; el visitante necesita un cliente de correo configurado.

@@ -4,6 +4,7 @@ import { contactEmail, content, localeFromPath, type Locale } from './content/si
 import { buildMailto } from './content/contact';
 import ContactLinks from './components/ContactLinks.vue';
 import TypingTitle from './components/TypingTitle.vue';
+import TechnologySection from './components/TechnologySection.vue';
 import { about } from './content/about';
 import { sitePath } from './content/paths';
 
@@ -147,6 +148,7 @@ function submit(event: Event) {
           </article>
         </div>
       </section>
+      <TechnologySection :locale="locale" />
       <section id="approach" class="section approach">
         <div class="section-heading"><h2>{{ t.approachTitle }}</h2></div>
         <ol class="steps" :aria-label="locale === 'es' ? 'Proceso de trabajo' : 'Our process'">
